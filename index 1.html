@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bellaire Beauty</title>
+
+  <!-- GOOGLE FONTS -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #111;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    /* ================= NAV ================= */
+
+    nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 25px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: "Great Vibes", cursive;
+      font-size: 34px;
+      color: #fff;
+    }
+
+    .menu-icon {
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      position: absolute;
+      top: 85px;
+      right: 60px;
+      background: rgba(0, 0, 0, 0.95);
+      padding: 25px;
+      border-radius: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 220px;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #d6a4ff;
+    }
+
+    /* ================= HERO ================= */
+
+    .hero {
+      height: 100vh;
+      background: url("images/header.jpg") center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 0 60px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+    }
+
+    .hero h1 {
+      font-size: 70px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: #ddd;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn {
+      padding: 14px 24px;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: #d6a4ff;
+      color: #000;
+    }
+
+    .btn-primary:hover {
+      background: #c78fff;
+    }
+
+    .btn-outline {
+      border: 1px solid #fff;
+      color: #fff;
+    }
+
+    .btn-outline:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    /* ================= SECTIONS ================= */
+
+    .services,
+    .gallery,
+    .testimonials,
+    .contact {
+      padding: 100px 60px;
+    }
+
+    .services {
+      background: #0d0d0d;
+    }
+
+    .gallery {
+      background: #111;
+    }
+
+    .testimonials {
+      background: #0d0d0d;
+    }
+
+    .contact {
+      background: #111;
+    }
+
+    .services-header,
+    .gallery-header,
+    .testimonials-header,
+    .contact-header {
+      text-align: center;
+    }
+
+    h5 {
+      color: #d6a4ff;
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 46px;
+      margin-bottom: 15px;
+    }
+
+    .services-header p,
+    .gallery-header p,
+    .testimonials-header p,
+    .contact-header p {
+      color: #bbb;
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.7;
+    }
+
+    /* ================= SERVICES ================= */
+
+    .service-cards {
+      margin-top: 70px;
+      display: flex;
+      gap: 35px;
+      overflow-x: auto;
+      padding-bottom: 20px;
+    }
+
+    .service-cards::-webkit-scrollbar {
+      display: none;
+    }
+
+    .card {
+      min-width: 380px;
+      width: 380px;
+      background: #1a1a1a;
+      border-radius: 20px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .card img {
+      height: 270px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      padding: 22px 20px 10px;
+      font-size: 24px;
+    }
+
+    .card p {
+      padding: 0 20px 25px;
+      color: #bbb;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    /* ================= GALLERY ================= */
+
+    .gallery-grid {
+      margin-top: 60px;
+      display: flex;
+      gap: 25px;
+    }
+
+    .gallery-main {
+      flex: 1.3;
+    }
+
+    .gallery-main img {
+      height: 620px;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    .gallery-side {
+      flex: 1;
+    }
+
+    .small-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .small-grid img {
+      height: 300px;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    /* ================= TESTIMONIALS ================= */
+
+    .testimonial-cards {
+      margin-top: 70px;
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      flex-wrap: wrap;
+    }
+
+    .t-card {
+      width: 390px;
+      background: #1a1a1a;
+      border-radius: 20px;
+      padding: 35px;
+      transition: 0.3s;
+    }
+
+    .t-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .stars {
+      color: gold;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .t-card p {
+      color: #ccc;
+      line-height: 1.8;
+      margin-bottom: 25px;
+      font-size: 15px;
+    }
+
+    .client {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: #d6a4ff;
+      color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    .client span {
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    /* ================= CONTACT ================= */
+
+    .contact-container {
+      margin-top: 70px;
+      display: flex;
+      gap: 50px;
+      align-items: flex-start;
+    }
+
+    .contact-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .info-box h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .info-box p {
+      color: #bbb;
+      line-height: 1.8;
+    }
+
+    .whatsapp-btn {
+      margin-top: 10px;
+      width: fit-content;
+      background: #25D366;
+      color: #fff;
+      padding: 14px 24px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-map {
+      flex: 1;
+    }
+
+    .contact-map iframe {
+      width: 100%;
+      height: 450px;
+      border: none;
+      border-radius: 20px;
+    }
+
+    /* ================= FOOTER ================= */
+
+    .footer {
+      background: #080808;
+      padding: 90px 60px 30px;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .footer-box {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .footer-box h3 {
+      margin-bottom: 18px;
+      color: #d6a4ff;
+    }
+
+    .footer-box h2 {
+      font-family: "Great Vibes", cursive;
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    .footer-box p {
+      color: #aaa;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .footer-box a {
+      display: block;
+      color: #ccc;
+      text-decoration: none;
+      margin-bottom: 12px;
+      transition: 0.3s;
+    }
+
+    .footer-box a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      margin-top: 50px;
+      border-top: 1px solid #222;
+      padding-top: 20px;
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+    }
+
+    /* ================= MOBILE ================= */
+
+    @media (max-width: 768px) {
+
+      nav {
+        padding: 20px;
+      }
+
+      .nav-links {
+        right: 20px;
+      }
+
+      .hero {
+        padding: 0 20px;
+      }
+
+      .hero h1 {
+        font-size: 44px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+
+      .buttons {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .services,
+      .gallery,
+      .testimonials,
+      .contact,
+      .footer {
+        padding: 70px 20px;
+      }
+
+      h2 {
+        font-size: 34px;
+      }
+
+      /* SERVICES */
+
+      .service-cards {
+        gap: 20px;
+      }
+
+      .card {
+        min-width: 280px;
+        width: 280px;
+      }
+
+      .card img {
+        height: 220px;
+      }
+
+      /* GALLERY */
+
+      .gallery-grid {
+        flex-direction: column;
+      }
+
+      .gallery-main img {
+        height: 380px;
+      }
+
+      .small-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .small-grid img {
+        height: 240px;
+      }
+
+      /* TESTIMONIALS */
+
+      .testimonial-cards {
+        gap: 20px;
+      }
+
+      .t-card {
+        width: 100%;
+        padding: 25px;
+      }
+
+      /* CONTACT */
+
+      .contact-container {
+        flex-direction: column;
+      }
+
+      .contact-map iframe {
+        height: 320px;
+      }
+
+      /* FOOTER */
+
+      .footer-container {
+        flex-direction: column;
+        gap: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= NAV ================= -->
+
+  <nav>
+    <div class="logo">Bellaire Beauty</div>
+
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+
+    <div class="nav-links" id="menu">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact">Book Now</a>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+      <h1>Where Beauty<br>Meets Elegance</h1>
+
+      <p>
+        Experience luxury hair styling, flawless makeup, and rejuvenating
+        treatments in Nairobi's most elegant salon.
+      </p>
+
+      <div class="buttons">
+        <a href="#contact" class="btn btn-primary">Book Your Appointment</a>
+
+        <a href="#services" class="btn btn-outline">View Services</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+
+  <section id="services" class="services">
+
+    <div class="services-header">
+      <h5>Our Services</h5>
+      <h2>Premium Beauty Services</h2>
+
+      <p>
+        Indulge in our carefully curated treatments designed
+        to enhance your natural beauty
+      </p>
+    </div>
+
+    <div class="service-cards">
+
+      <div class="card">
+        <img src="images/hair.jpg">
+
+        <h3>Hair Styling</h3>
+
+        <p>
+          Expert braiding, weaving, relaxers, and natural hair care
+          by master stylists.
+        </p>
+      </div>
+
+      <div class="card">
+        <img src="images/nails.jpg">
+
+        <h3>Nail Artistry</h3>
+
+        <p>
+          Luxurious manicures, pedicures, and stunning nail art designs.
+        </p>
+      </div>
+
+      <div class="card">
+        <img src="images/makeup.jpg">
+
+        <h3>Makeup</h3>
+
+        <p>
+          Bridal, editorial, and everyday glam by professional makeup artists.
+        </p>
+      </div>
+
+      <div class="card">
+        <img src="images/facial.jpg">
+
+        <h3>Facial Treatments</h3>
+
+        <p>
+          Rejuvenating facials, peels, and skincare for radiant glowing skin.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================= GALLERY ================= -->
+
+  <section id="gallery" class="gallery">
+
+    <div class="gallery-header">
+      <h5>Gallery</h5>
+
+      <h2>Our Beautiful Space</h2>
+
+      <p>
+        Take a glimpse inside our elegant salon and see our stunning work
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-main">
+        <img src="images/gallery1.jpg">
+      </div>
+
+      <div class="gallery-side">
+
+        <div class="small-grid">
+          <img src="images/gallery2.jpg">
+          <img src="images/gallery3.jpg">
+          <img src="images/gallery4.jpg">
+          <img src="images/gallery5.jpg">
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+
+  <section id="reviews" class="testimonials">
+
+    <div class="testimonials-header">
+      <h5>Testimonials</h5>
+
+      <h2>What Our Clients Say</h2>
+
+      <p>
+        Don't just take our word for it - hear from our satisfied clients
+      </p>
+    </div>
+
+    <div class="testimonial-cards">
+
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+
+        <p>
+          "Aura Beauty transformed my look completely! The stylists are so
+          talented and the atmosphere is incredibly relaxing."
+        </p>
+
+        <div class="client">
+          <div class="avatar">GW</div>
+
+          <div>
+            <h4>Grace Wanjiku</h4>
+            <span>Regular Client</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+
+        <p>
+          "They did my bridal makeup and hair, and I felt like a queen!
+          Every detail was perfect."
+        </p>
+
+        <div class="client">
+          <div class="avatar">AH</div>
+
+          <div>
+            <h4>Amina Hassan</h4>
+            <span>Bridal Client</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+
+        <p>
+          "I've been coming here for 3 years. The nail art is exceptional
+          and the facials leave my skin glowing."
+        </p>
+
+        <div class="client">
+          <div class="avatar">WM</div>
+
+          <div>
+            <h4>Wangari Muthoni</h4>
+            <span>Loyal Customer</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+
+  <section id="contact" class="contact">
+
+    <div class="contact-header">
+      <h5>Contact Us</h5>
+
+      <h2>Book Your Appointment</h2>
+
+      <p>
+        Ready to transform your look? Get in touch with us today
+      </p>
+    </div>
+
+    <div class="contact-container">
+
+      <div class="contact-info">
+
+        <div class="info-box">
+          <h3>Visit Our Salon</h3>
+
+          <p>
+            Westlands Business Park, 2nd Floor<br>
+            Waiyaki Way, Nairobi, Kenya
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h3>Call Us</h3>
+
+          <p>
+            +254 712 345 678<br>
+            +254 733 456 789
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h3>Opening Hours</h3>
+
+          <p>
+            Monday - Saturday: 8:00 AM - 8:00 PM<br>
+            Sunday: 10:00 AM - 6:00 PM
+          </p>
+        </div>
+
+        <a class="whatsapp-btn" href="https://wa.me/254712345678">
+          Book on WhatsApp
+        </a>
+
+      </div>
+
+      <div class="contact-map">
+
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8389136059604!2d36.80712287500079!3d-1.269554935608112!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f173bc3ef9e25%3A0xf27a160c394bcdee!2sWestlands%20Business%20Park!5e0!3m2!1sen!2ske!4v1778798261063!5m2!1sen!2ske"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer class="footer">
+
+    <div class="footer-container">
+
+      <div class="footer-box">
+        <h3>Services</h3>
+
+        <a href="#services">Hair Styling</a>
+        <a href="#services">Makeup</a>
+        <a href="#services">Nail Art</a>
+        <a href="#services">Facials</a>
+      </div>
+
+      <div class="footer-box">
+        <h3>Quick Links</h3>
+
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-box">
+        <h2>Bellaire Beauty</h2>
+
+        <p>
+          Nairobi's premier destination for luxury hair styling,
+          makeup, nails, and skincare. Where every visit is an
+          experience in elegance.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 Bellaire Beauty. All rights reserved.
+    </div>
+
+  </footer>
+
+  <!-- ================= SCRIPT ================= -->
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("menu");
+
+      menu.style.display =
+        menu.style.display === "flex" ? "none" : "flex";
+    }
+  </script>
+
+</body>
+
+</html>
